@@ -1,5 +1,36 @@
 const projects = [
   {
+    id: 'guia-promocoes',
+    title: 'Guia de Promoções',
+    description:
+      'Template open source de guia de promoções locais: estabelecimentos publicam suas ofertas e o público encontra o que vale hoje. Cada instância atende uma cidade, que é configuração e dados, não código. A demonstração usa dados fictícios de Santarém (PA).',
+    highlights: [
+      'A cidade é configuração e dados: nome, moeda, idioma e fuso vêm de variáveis, e um comando carrega a região inteira a partir de um pacote JSON.',
+      'Regras de negócio no modelo e no banco (constraints e clean()), com testes de regressão para as falhas de permissão encontradas na refatoração.',
+      'Demo de custo zero no Render: a API recria o banco a partir do pacote a cada início, então se reseta sozinha.',
+    ],
+    technologies: [
+      'Django 6',
+      'Django REST Framework',
+      'React 19',
+      'TypeScript',
+      'TanStack Query',
+      'Tailwind CSS',
+    ],
+    category: 'FULL STACK',
+    featured: true,
+    video: {
+      src: '/projects/guia-promocoes-demo.mp4',
+      poster: '/projects/guia-promocoes-demo.jpg',
+      caption:
+        'Demonstração com dados fictícios de Santarém: o estabelecimento publica uma promoção no computador e o visitante a encontra pelo celular.',
+    },
+    github: 'https://github.com/pablosscosta/guia-promocoes',
+    demo: 'https://guia-promocoes-web.onrender.com',
+    demoNote:
+      'Hospedado no plano gratuito do Render: o primeiro acesso pode levar até 1 minuto. Para conhecer o painel, use a conta de demonstração da tela de login.',
+  },
+  {
     id: 'jukebox-hub',
     title: 'Jukebox Hub',
     description:
