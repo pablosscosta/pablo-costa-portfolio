@@ -13,7 +13,7 @@ function Footer() {
 
         <a className="footer-back-to-top" href="#home">
           Voltar ao topo
-          <ArrowUp size={16} />
+          <ArrowUp size={16} aria-hidden="true" />
         </a>
       </div>
     </footer>
