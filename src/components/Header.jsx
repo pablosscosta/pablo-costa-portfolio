@@ -57,9 +57,6 @@ function Header() {
           aria-label="Pablo Costa - Início"
           onClick={closeMenu}
         >
-          <span className="brand-symbol" aria-hidden="true">
-            &lt;/&gt;
-          </span>
           Pablo Costa<span className="brand-dot">.</span>
         </a>
 

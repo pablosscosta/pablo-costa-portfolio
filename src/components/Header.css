@@ -33,13 +33,6 @@
   white-space: nowrap;
 }
 
-.brand-symbol {
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
 .brand-dot {
   margin-left: -9px;
   color: var(--color-accent);
