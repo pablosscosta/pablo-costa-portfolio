@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import ProjectVideo from '../components/ProjectVideo'
-import projects from '../data/projects'
+import projects, { getMainProject } from '../data/projects'
 import './Projects.css'
 
 function ProjectMedia({ project, className }) {
@@ -74,13 +74,15 @@ function ProjectLinks({ github, demo }) {
   )
 }
 
-function FeaturedProject({ project }) {
+function MainProject({ project }) {
   return (
     <article className="project-featured">
       <ProjectMedia project={project} className="project-image" />
 
       <div className="project-info">
-        <span className="project-category">{project.category}</span>
+        <span className="project-category">
+          PROJETO PRINCIPAL · {project.category}
+        </span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ProjectHighlights highlights={project.highlights} />
@@ -123,9 +125,11 @@ function ComingSoonNotice() {
   )
 }
 
-function Projects() {
-  const featuredProjects = projects.filter((project) => project.featured)
-  const otherProjects = projects.filter((project) => !project.featured)
+function Projects({ projectList = projects }) {
+  const mainProject = getMainProject(projectList)
+  const otherProjects = projectList.filter(
+    (project) => project !== mainProject,
+  )
 
   return (
     <section className="projects section-container" id="projects">
@@ -141,9 +145,7 @@ function Projects() {
         </p>
       </div>
 
-      {featuredProjects.map((project) => (
-        <FeaturedProject project={project} key={project.id} />
-      ))}
+      {mainProject && <MainProject project={mainProject} />}
 
       {otherProjects.length > 0 && (
         <div className="projects-grid">

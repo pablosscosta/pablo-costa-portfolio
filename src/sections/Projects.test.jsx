@@ -23,6 +23,31 @@ describe('Projects', () => {
     )
   })
 
+  it('shows Jukebox Hub first, as the only main project', () => {
+    render(<Projects />)
+
+    const [firstCard, ...otherCards] = screen.getAllByRole('article')
+    expect(
+      within(firstCard).getByRole('heading', { name: 'Jukebox Hub' }),
+    ).toBeInTheDocument()
+    expect(within(firstCard).getByText(/Projeto principal/i)).toBeVisible()
+
+    otherCards.forEach((card) => {
+      expect(within(card).queryByText(/Projeto principal/i)).toBeNull()
+    })
+  })
+
+  it('puts every project in the grid when none is featured', () => {
+    const withoutMain = projects.map((project) => ({
+      ...project,
+      featured: false,
+    }))
+    render(<Projects projectList={withoutMain} />)
+
+    expect(screen.getAllByRole('article')).toHaveLength(projects.length)
+    expect(screen.queryByText(/Projeto principal/i)).toBeNull()
+  })
+
   it.each(projects.filter((project) => project.video))(
     'explains that the $title video is a demonstration',
     (project) => {
