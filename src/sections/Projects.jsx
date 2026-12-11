@@ -80,9 +80,7 @@ function MainProject({ project }) {
       <ProjectMedia project={project} className="project-image" />
 
       <div className="project-info">
-        <span className="project-category">
-          PROJETO PRINCIPAL · {project.category}
-        </span>
+        <span className="project-main-label">Projeto principal</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ProjectHighlights highlights={project.highlights} />
@@ -102,10 +100,8 @@ function ProjectCard({ project }) {
       <ProjectMedia project={project} className="project-card-image" />
 
       <div className="project-card-content">
-        <span className="project-category">{project.category}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <ProjectHighlights highlights={project.highlights} />
         <ProjectTechnologies technologies={project.technologies} />
         <ProjectLinks github={project.github} demo={project.demo} />
         {project.demoNote && (
@@ -113,15 +109,6 @@ function ProjectCard({ project }) {
         )}
       </div>
     </article>
-  )
-}
-
-function ComingSoonNotice() {
-  return (
-    <p className="projects-coming-soon">
-      <span>EM BREVE</span>
-      Mais projetos em desenvolvimento.
-    </p>
   )
 }
 
@@ -133,17 +120,7 @@ function Projects({ projectList = projects }) {
 
   return (
     <section className="projects section-container" id="projects">
-      <div className="projects-heading">
-        <div>
-          <span className="section-eyebrow">PORTFÓLIO</span>
-          <h2>Projetos selecionados</h2>
-        </div>
-
-        <p>
-          Alguns projetos e aplicações que representam minha experiência
-          com desenvolvimento de software.
-        </p>
-      </div>
+      <h2 className="projects-heading">Projetos</h2>
 
       {mainProject && <MainProject project={mainProject} />}
 
@@ -154,8 +131,6 @@ function Projects({ projectList = projects }) {
           ))}
         </div>
       )}
-
-      <ComingSoonNotice />
     </section>
   )
 }

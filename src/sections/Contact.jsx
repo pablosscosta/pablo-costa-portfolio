@@ -8,9 +8,7 @@ function Contact() {
     <section className="contact section-container" id="contact">
       <div className="contact-content">
         <div className="contact-intro">
-          <span className="section-eyebrow">CONTATO</span>
-
-          <h2>Vamos conversar?</h2>
+          <h2>Contato</h2>
 
           <p>
             Estou aberto a oportunidades profissionais e conversas sobre

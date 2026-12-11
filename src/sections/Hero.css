@@ -10,25 +10,12 @@
   max-width: 780px;
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  margin-bottom: 28px;
-  color: var(--color-accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
 .hero h1 {
   max-width: 760px;
   font-size: clamp(3rem, 6vw, 4.6rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.06em;
-}
-
-.hero h1 span {
-  color: var(--color-accent);
+  letter-spacing: -0.03em;
 }
 
 .hero-description {
@@ -103,10 +90,6 @@
   .hero {
     padding-right: 20px;
     padding-left: 20px;
-  }
-
-  .hero-eyebrow {
-    margin-bottom: 20px;
   }
 
   .hero-actions {

@@ -1,5 +1,6 @@
 // The first project with `featured: true` is the main one and gets the large
-// card. The others go to the grid.
+// card, with its highlights. The others go to the grid. Each card shows at most
+// 4 technologies, so the list stays readable at a glance.
 const projects = [
   {
     id: 'jukebox-hub',
@@ -11,15 +12,7 @@ const projects = [
       'Tempo real com SSE e PostgreSQL LISTEN/NOTIFY, sem Redis.',
       'CI com lint, testes (RSpec e Vitest) e checagens de segurança em todo PR.',
     ],
-    technologies: [
-      'Ruby on Rails 8.1',
-      'React 19',
-      'TypeScript',
-      'PostgreSQL',
-      'SSE',
-      'Spotify API',
-    ],
-    category: 'FULL STACK',
+    technologies: ['Ruby on Rails 8.1', 'React 19', 'TypeScript', 'PostgreSQL'],
     featured: true,
     video: {
       src: '/projects/jukebox-hub-demo.mp4',
@@ -42,15 +35,7 @@ const projects = [
       'Regras de negócio no modelo e no banco (constraints e clean()), com testes de regressão para as falhas de permissão encontradas na refatoração.',
       'Demo de custo zero no Render: a API recria o banco a partir do pacote a cada início, então se reseta sozinha.',
     ],
-    technologies: [
-      'Django 6',
-      'Django REST Framework',
-      'React 19',
-      'TypeScript',
-      'TanStack Query',
-      'Tailwind CSS',
-    ],
-    category: 'FULL STACK',
+    technologies: ['Django 6', 'Django REST Framework', 'React 19', 'TypeScript'],
     featured: false,
     video: {
       src: '/projects/guia-promocoes-demo.mp4',
@@ -73,14 +58,7 @@ const projects = [
       'QR code em PNG e SVG, copiar o link e compartilhar direto do celular pela Web Share API.',
       'Começa sem backend de propósito: o Django só entra quando precisar contar cliques, decisão registrada em ADR.',
     ],
-    technologies: [
-      'React 19',
-      'TypeScript',
-      'Vite',
-      'Web Share API',
-      'GitHub Pages',
-    ],
-    category: 'FRONT END',
+    technologies: ['React 19', 'TypeScript', 'Vite', 'Web Share API'],
     featured: false,
     video: {
       src: '/projects/whatsapp-link-generator-demo.mp4',

@@ -48,6 +48,27 @@ describe('Projects', () => {
     expect(screen.queryByText(/Projeto principal/i)).toBeNull()
   })
 
+  it('lists highlights only on the main project card', () => {
+    render(<Projects />)
+
+    const [mainCard, ...gridCards] = screen.getAllByRole('article')
+    expect(within(mainCard).getByRole('list')).toBeInTheDocument()
+
+    gridCards.forEach((card) => {
+      expect(within(card).queryByRole('list')).toBeNull()
+    })
+  })
+
+  it.each(projects)('shows at most 4 technologies for $title', (project) => {
+    render(<Projects />)
+
+    const card = within(getProjectCard(project.title))
+    project.technologies.forEach((technology) => {
+      expect(card.getByText(technology)).toBeInTheDocument()
+    })
+    expect(project.technologies.length).toBeLessThanOrEqual(4)
+  })
+
   it.each(projects.filter((project) => project.video))(
     'explains that the $title video is a demonstration',
     (project) => {

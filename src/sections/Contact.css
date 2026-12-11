@@ -17,7 +17,7 @@
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
 }
 
 .contact-intro > p {
@@ -130,11 +130,8 @@
   transition: color 0.2s ease;
 }
 
-.contact-socials a:hover {
-  color: var(--color-text);
-}
-
-.contact-socials svg {
+.contact-socials a:hover,
+.contact-socials a:focus-visible {
   color: var(--color-accent);
 }
 
