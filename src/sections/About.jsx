@@ -28,7 +28,7 @@ function About() {
           </p>
 
           <p>
-            Busco vagas de desenvolvedor backend ou full stack júnior. Prefiro
+            Busco vagas de desenvolvedor full stack ou backend júnior. Prefiro
             trabalho remoto, mas avalio oportunidades híbridas ou presenciais
             quando fazem sentido. Moro em Santarém (PA), Amazônia.
           </p>
