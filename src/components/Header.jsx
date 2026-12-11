@@ -31,7 +31,7 @@ function Header() {
 
   useEffect(() => {
     const sections = [
-      ...document.querySelectorAll('#projects, #about, #technologies, #contact'),
+      ...document.querySelectorAll('#projects, #about, #contact'),
     ]
 
     function updateActiveSection() {
@@ -82,14 +82,6 @@ function Header() {
             onClick={closeMenu}
           >
             Sobre
-          </a>
-
-          <a
-            href="#technologies"
-            className={activeSection === 'technologies' ? 'active' : ''}
-            onClick={closeMenu}
-          >
-            Tecnologias
           </a>
 
           <a
