@@ -3,10 +3,15 @@ import { describe, expect, it } from 'vitest'
 import Hero from './Hero'
 
 describe('Hero', () => {
-  it('presents Pablo as a full stack developer', () => {
+  it('introduces Pablo as a full stack developer in the main heading', () => {
     render(<Hero />)
 
-    expect(screen.getByText('DESENVOLVEDOR FULL STACK')).toBeVisible()
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Pablo Costa,\s*desenvolvedor full stack/,
+      }),
+    ).toBeVisible()
   })
 
   it('leads to the projects section', () => {

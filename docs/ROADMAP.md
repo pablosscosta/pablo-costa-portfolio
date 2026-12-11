@@ -2,6 +2,19 @@
 
 ## Concluído
 
+### Refinamento de design (`feat/design-refinamento`)
+Tira os padrões de template e deixa o roxo só em ações ([ADR 0001](adr/0001-identidade-visual-contida.md)).
+
+Critérios de aceite:
+- [x] Nenhum rótulo em caixa alta acima de título, nenhuma palavra pintada em título e nenhuma animação de
+      entrada de seção.
+- [x] O roxo aparece só em ações, links, foco, no rótulo "Projeto principal" e nos marcadores.
+- [x] Sem a seção Tecnologias, e o header destaca corretamente Projetos, Sobre e Contato ao rolar.
+- [x] Cards da grade sem lista de destaques, e no máximo 4 tecnologias por card.
+- [x] Logo e favicon sem `</>`, e a imagem de compartilhamento regerada.
+- [x] Desktop (1440 px) e celular (375 px) sem rolagem horizontal, e o contraste dos textos mantido.
+- [x] Lint, testes e build passando.
+
 ### Jukebox Hub como projeto principal (`feat/jukebox-principal`)
 O Jukebox Hub passa a ser o projeto principal do portfólio, e o perfil passa de backend para full stack.
 

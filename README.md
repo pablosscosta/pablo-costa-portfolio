@@ -7,13 +7,12 @@ e quem quiser conhecer meu trabalho.
 No ar em **[portfolio-pablosscosta.netlify.app](https://portfolio-pablosscosta.netlify.app/)**.
 
 ## Funcionalidades
-- Página única com as seções Início, Sobre, Tecnologias, Projetos e Contato.
-- Header fixo que destaca a seção visível no momento (IntersectionObserver) e menu responsivo no celular.
-- Animação de entrada das seções ao rolar a página e rolagem suave pelos links, as duas desligadas para
-  quem prefere menos movimento (`prefers-reduced-motion`).
+- Página única com as seções Início, Projetos, Sobre e Contato.
+- Header fixo que destaca a seção visível no momento e menu responsivo no celular.
+- Rolagem suave pelos links, desligada para quem prefere menos movimento (`prefers-reduced-motion`).
 - Projetos vindos de um arquivo de dados (`src/data/projects.js`): o projeto principal (hoje o Jukebox Hub)
-  num card grande e os demais numa grade, todos com vídeo de demonstração (dados fictícios), links para o
-  repositório e a demo e um aviso "Em breve".
+  num card grande, com os destaques técnicos, e os demais numa grade; todos com vídeo de demonstração
+  (dados fictícios), até 4 tecnologias e links para o repositório e a demo.
 - Vídeo de demonstração em loop no card, que só carrega e toca enquanto aparece na tela; o clique abre o
   vídeo ampliado num player com controles e tela cheia. Para quem prefere menos movimento, nada toca
   sozinho.
@@ -34,7 +33,7 @@ No ar em **[portfolio-pablosscosta.netlify.app](https://portfolio-pablosscosta.n
 ```mermaid
 flowchart LR
   Data[src/data/projects.js] --> Projects[Seção Projetos]
-  App[App.jsx] --> Header & Hero & About & Technologies & Projects & Contact & Footer
+  App[App.jsx] --> Header & Hero & Projects & About & Contact & Footer
   Repo[GitHub main] -- push --> Netlify[Netlify build<br/>npm run build] --> Site[dist/ estático]
 ```
 
@@ -63,7 +62,10 @@ npm test -- --run   # uma vez
 ```
 
 - **Projetos (`src/sections/Projects.test.jsx`)**: guiados pelos dados, então um projeto novo já entra
-  testado. Cada um mostra a descrição, os links para o GitHub e a demo e a legenda do vídeo.
+  testado. Cada um mostra a descrição, os links para o GitHub e a demo, a legenda do vídeo e no máximo 4
+  tecnologias; só o card principal tem o rótulo e a lista de destaques.
+- **Início e header (`Hero.test.jsx`, `Header.test.jsx`)**: o título com o cargo, o botão para os projetos,
+  os links do header só para seções que existem e o menu do celular.
 - **Player (`src/components/ProjectVideo.test.jsx`)**: a prévia só toca enquanto aparece na tela; o player
   abre ao clicar nela, fecha pelo botão e pelo fundo e pausa ao fechar. Também confere o aviso no console
   quando o vídeo não pode começar sozinho e o respeito a `prefers-reduced-motion`.
@@ -74,6 +76,10 @@ prévia entra ou sai da tela. Foco preso e Esc ficam a cargo do navegador real. 
 deploy nem em CI (veja os próximos passos).
 
 ## Decisões e aprendizados
+- **Identidade visual contida ([ADR 0001](docs/adr/0001-identidade-visual-contida.md)):** o roxo aparece
+  só em ações (botão principal, links, foco, rótulo do projeto principal). Saíram os rótulos em caixa alta,
+  a palavra pintada no título, a animação de entrada das seções, o logo `</>` e a seção Tecnologias, que
+  juntos davam cara de template.
 - **Dados separados da apresentação:** os projetos vivem em `src/data/projects.js`; os componentes só
   renderizam o que existe (links reais ou "em breve").
 - **Um projeto principal, o resto em grade:** o primeiro projeto com `featured: true` ganha o card
