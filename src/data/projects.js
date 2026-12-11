@@ -1,4 +1,30 @@
+// The first project with `featured: true` is the main one and gets the large
+// card, with its highlights. The others go to the grid. Each card shows at most
+// 4 technologies, so the list stays readable at a glance.
 const projects = [
+  {
+    id: 'jukebox-hub',
+    title: 'Jukebox Hub',
+    description:
+      'Uma jukebox para festas: quem recebe toca a música no próprio streaming e os convidados escolhem a próxima pelo celular, sem precisar de conta. Funciona com Spotify, com fila justa entre os convidados e atualização ao vivo em todos os celulares.',
+    highlights: [
+      'Fila justa: limite por pessoa e ninguém toca 3 músicas seguidas se outra pessoa está esperando.',
+      'Tempo real com SSE e PostgreSQL LISTEN/NOTIFY, sem Redis.',
+      'CI com lint, testes (RSpec e Vitest) e checagens de segurança em todo PR.',
+    ],
+    technologies: ['Ruby on Rails 8.1', 'React 19', 'TypeScript', 'PostgreSQL'],
+    featured: true,
+    video: {
+      src: '/projects/jukebox-hub-demo.mp4',
+      poster: '/projects/jukebox-hub-demo.jpg',
+      caption:
+        'Demonstração simulada com dados fictícios: host no computador e convidado no celular. A música não toca de verdade.',
+    },
+    github: 'https://github.com/pablosscosta/jukebox-hub',
+    demo: 'https://jukebox-hub-web.onrender.com',
+    demoNote:
+      'Hospedado no plano gratuito do Render: o primeiro acesso pode levar até 1 minuto. A página inicial mostra a demo e como pedir acesso para criar uma party; convidados entram pelo link, sem conta.',
+  },
   {
     id: 'guia-promocoes',
     title: 'Guia de Promoções',
@@ -9,16 +35,8 @@ const projects = [
       'Regras de negócio no modelo e no banco (constraints e clean()), com testes de regressão para as falhas de permissão encontradas na refatoração.',
       'Demo de custo zero no Render: a API recria o banco a partir do pacote a cada início, então se reseta sozinha.',
     ],
-    technologies: [
-      'Django 6',
-      'Django REST Framework',
-      'React 19',
-      'TypeScript',
-      'TanStack Query',
-      'Tailwind CSS',
-    ],
-    category: 'FULL STACK',
-    featured: true,
+    technologies: ['Django 6', 'Django REST Framework', 'React 19', 'TypeScript'],
+    featured: false,
     video: {
       src: '/projects/guia-promocoes-demo.mp4',
       poster: '/projects/guia-promocoes-demo.jpg',
@@ -31,41 +49,6 @@ const projects = [
       'Hospedado no plano gratuito do Render: o primeiro acesso pode levar até 1 minuto. Para conhecer o painel, use a conta de demonstração da tela de login.',
   },
   {
-    id: 'jukebox-hub',
-    title: 'Jukebox Hub',
-    description:
-      'Jukebox colaborativa integrada ao Spotify: o host toca a música no próprio dispositivo e os convidados escolhem a próxima faixa pelo celular, sem precisar de conta. Fila justa entre os convidados e atualização ao vivo em todos os celulares.',
-    highlights: [
-      'Fila justa: limite por pessoa e ninguém toca 3 músicas seguidas se outra pessoa está esperando.',
-      'Tempo real com SSE e PostgreSQL LISTEN/NOTIFY, sem Redis.',
-      'CI com lint, testes (RSpec e Vitest) e checagens de segurança em todo PR.',
-    ],
-    technologies: [
-      'Ruby on Rails 8.1',
-      'React 19',
-      'TypeScript',
-      'PostgreSQL',
-      'SSE',
-      'Spotify API',
-    ],
-    category: 'FULL STACK',
-    featured: true,
-    video: {
-      src: '/projects/jukebox-hub-demo.mp4',
-      poster: '/projects/jukebox-hub-demo.jpg',
-      caption:
-        'Demonstração simulada com dados fictícios: host no computador e convidado no celular. A música não toca de verdade.',
-    },
-    image: {
-      src: '/projects/jukebox-hub.png',
-      alt: 'Tela do host no Jukebox Hub: música tocando com capa e progresso, busca e próximas músicas da fila',
-    },
-    github: 'https://github.com/pablosscosta/jukebox-hub',
-    demo: 'https://jukebox-hub-web.onrender.com',
-    demoNote:
-      'Hospedado no plano gratuito do Render: o primeiro acesso pode levar até 1 minuto. Criar uma party exige uma conta do Spotify liberada na demo; convidados entram pelo link, sem conta.',
-  },
-  {
     id: 'whatsapp-link-generator',
     title: 'WhatsApp Link Generator',
     description:
@@ -75,15 +58,8 @@ const projects = [
       'QR code em PNG e SVG, copiar o link e compartilhar direto do celular pela Web Share API.',
       'Começa sem backend de propósito: o Django só entra quando precisar contar cliques, decisão registrada em ADR.',
     ],
-    technologies: [
-      'React 19',
-      'TypeScript',
-      'Vite',
-      'Web Share API',
-      'GitHub Pages',
-    ],
-    category: 'FRONT END',
-    featured: true,
+    technologies: ['React 19', 'TypeScript', 'Vite', 'Web Share API'],
+    featured: false,
     video: {
       src: '/projects/whatsapp-link-generator-demo.mp4',
       poster: '/projects/whatsapp-link-generator-demo.jpg',
@@ -94,5 +70,9 @@ const projects = [
     demo: 'https://pablosscosta.github.io/whatsapp-link-generator/',
   },
 ]
+
+export function getMainProject(projectList = projects) {
+  return projectList.find((project) => project.featured)
+}
 
 export default projects

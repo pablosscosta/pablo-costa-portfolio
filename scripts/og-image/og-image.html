@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=IBM+Plex+Mono:wght@500&display=block"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=block"
       rel="stylesheet"
     />
     <style>
@@ -19,9 +19,7 @@
         width: 1200px;
         height: 630px;
         padding: 72px 80px;
-        background:
-          radial-gradient(circle at 85% 15%, rgba(155, 138, 251, 0.18), transparent 45%),
-          #101114;
+        background: #101114;
         color: #f1f1f2;
         font-family: 'Manrope', sans-serif;
       }
@@ -35,22 +33,17 @@
         color: #9b8afb;
       }
 
-      .eyebrow {
-        margin-bottom: 20px;
-        color: #9b8afb;
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 24px;
-        letter-spacing: 0.12em;
-      }
-
       h1 {
         font-size: 76px;
         line-height: 1.08;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.03em;
       }
 
-      h1 span {
-        color: #9b8afb;
+      .description {
+        margin-top: 24px;
+        color: #a1a1aa;
+        font-size: 28px;
+        font-weight: 500;
       }
 
       .footer {
@@ -58,23 +51,23 @@
         justify-content: space-between;
         gap: 40px;
         color: #a1a1aa;
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 21px;
+        font-size: 22px;
+        font-weight: 500;
         white-space: nowrap;
       }
     </style>
   </head>
 
   <body>
-    <div class="brand"><span>&lt;/&gt;</span> Pablo Costa<span>.</span></div>
+    <div class="brand">Pablo Costa<span>.</span></div>
 
     <div>
-      <p class="eyebrow">DESENVOLVEDOR BACKEND</p>
-      <h1>Desenvolvo <span>APIs e<br />sistemas web.</span></h1>
+      <h1>Desenvolvedor full stack.</h1>
+      <p class="description">Ruby on Rails e Python no backend, React e TypeScript no frontend.</p>
     </div>
 
     <div class="footer">
-      <span>Ruby on Rails · Python · React · TypeScript</span>
+      <span>Projetos com código aberto e demonstração</span>
       <span>portfolio-pablosscosta.netlify.app</span>
     </div>
   </body>

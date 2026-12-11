@@ -6,17 +6,15 @@ function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-content">
-        <span className="hero-eyebrow">DESENVOLVEDOR BACKEND</span>
-
         <h1>
-          Olá, eu sou Pablo Costa.
+          Olá, eu sou Pablo Costa,
           <br />
-          Desenvolvo <span>APIs e sistemas web.</span>
+          desenvolvedor full stack.
         </h1>
 
         <p className="hero-description">
-          Hoje trabalho principalmente com Ruby on Rails e Python, e também
-          com React e TypeScript. Estou aberto a oportunidades com outras
+          Trabalho com Ruby on Rails e Python no backend, e React e
+          TypeScript no frontend. Estou aberto a oportunidades com outras
           linguagens e stacks.
         </p>
 

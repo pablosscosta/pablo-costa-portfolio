@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import ProjectVideo from '../components/ProjectVideo'
-import projects from '../data/projects'
+import projects, { getMainProject } from '../data/projects'
 import './Projects.css'
 
 function ProjectMedia({ project, className }) {
@@ -74,13 +74,13 @@ function ProjectLinks({ github, demo }) {
   )
 }
 
-function FeaturedProject({ project }) {
+function MainProject({ project }) {
   return (
     <article className="project-featured">
       <ProjectMedia project={project} className="project-image" />
 
       <div className="project-info">
-        <span className="project-category">{project.category}</span>
+        <span className="project-main-label">Projeto principal</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ProjectHighlights highlights={project.highlights} />
@@ -100,10 +100,8 @@ function ProjectCard({ project }) {
       <ProjectMedia project={project} className="project-card-image" />
 
       <div className="project-card-content">
-        <span className="project-category">{project.category}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <ProjectHighlights highlights={project.highlights} />
         <ProjectTechnologies technologies={project.technologies} />
         <ProjectLinks github={project.github} demo={project.demo} />
         {project.demoNote && (
@@ -114,36 +112,17 @@ function ProjectCard({ project }) {
   )
 }
 
-function ComingSoonNotice() {
-  return (
-    <p className="projects-coming-soon">
-      <span>EM BREVE</span>
-      Mais projetos em desenvolvimento.
-    </p>
+function Projects({ projectList = projects }) {
+  const mainProject = getMainProject(projectList)
+  const otherProjects = projectList.filter(
+    (project) => project !== mainProject,
   )
-}
-
-function Projects() {
-  const featuredProjects = projects.filter((project) => project.featured)
-  const otherProjects = projects.filter((project) => !project.featured)
 
   return (
     <section className="projects section-container" id="projects">
-      <div className="projects-heading">
-        <div>
-          <span className="section-eyebrow">PORTFÓLIO</span>
-          <h2>Projetos selecionados</h2>
-        </div>
+      <h2 className="projects-heading">Projetos</h2>
 
-        <p>
-          Alguns projetos e aplicações que representam minha experiência
-          com desenvolvimento de software.
-        </p>
-      </div>
-
-      {featuredProjects.map((project) => (
-        <FeaturedProject project={project} key={project.id} />
-      ))}
+      {mainProject && <MainProject project={mainProject} />}
 
       {otherProjects.length > 0 && (
         <div className="projects-grid">
@@ -152,8 +131,6 @@ function Projects() {
           ))}
         </div>
       )}
-
-      <ComingSoonNotice />
     </section>
   )
 }

@@ -31,7 +31,7 @@ function Header() {
 
   useEffect(() => {
     const sections = [
-      ...document.querySelectorAll('#projects, #about, #technologies, #contact'),
+      ...document.querySelectorAll('#projects, #about, #contact'),
     ]
 
     function updateActiveSection() {
@@ -57,9 +57,6 @@ function Header() {
           aria-label="Pablo Costa - Início"
           onClick={closeMenu}
         >
-          <span className="brand-symbol" aria-hidden="true">
-            &lt;/&gt;
-          </span>
           Pablo Costa<span className="brand-dot">.</span>
         </a>
 
@@ -82,14 +79,6 @@ function Header() {
             onClick={closeMenu}
           >
             Sobre
-          </a>
-
-          <a
-            href="#technologies"
-            className={activeSection === 'technologies' ? 'active' : ''}
-            onClick={closeMenu}
-          >
-            Tecnologias
           </a>
 
           <a
