@@ -3,6 +3,11 @@
 Site pessoal de Pablo Costa, desenvolvedor full stack: trajetória, tecnologias e projetos, para recrutadores
 e quem quiser conhecer meu trabalho.
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/6ba33790-fb29-48e6-afd6-00bad06080cc/deploy-status)](https://app.netlify.com/projects/portfolio-pablosscosta/deploys)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
+
 ## Demonstração
 No ar em **[portfolio-pablosscosta.netlify.app](https://portfolio-pablosscosta.netlify.app/)**.
 
@@ -116,10 +121,3 @@ deploy nem em CI (veja os próximos passos).
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-pablosilva013-0A66C2)](https://www.linkedin.com/in/pablosilva013)
 [![GitHub](https://img.shields.io/badge/GitHub-pablosscosta-181717?logo=github&logoColor=white)](https://github.com/pablosscosta)
 [![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-acessar-0F766E?logo=netlify&logoColor=white)](https://portfolio-pablosscosta.netlify.app/)
-
-## Status e tecnologias
-
-[![Netlify Status](https://api.netlify.com/api/v1/badges/6ba33790-fb29-48e6-afd6-00bad06080cc/deploy-status)](https://app.netlify.com/projects/portfolio-pablosscosta/deploys)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
