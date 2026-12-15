@@ -1,4 +1,3 @@
-
 import './About.css'
 
 function About() {
@@ -11,10 +10,10 @@ function About() {
 
         <div className="about-text">
           <p>
-            Sou bacharel em Ciência da Computação pela Universidade Federal
-            do Oeste do Pará (UFOPA). Minha trajetória na tecnologia começou
-            com suporte técnico e infraestrutura de TI, atuando no atendimento
-            a usuários, manutenção de sistemas e suporte a ambientes corporativos.
+            Sou bacharel em Ciência da Computação pela Universidade Federal do
+            Oeste do Pará (UFOPA). Minha trajetória na tecnologia começou com
+            suporte técnico e infraestrutura de TI, atuando no atendimento a
+            usuários, manutenção de sistemas e suporte a ambientes corporativos.
           </p>
 
           <p>

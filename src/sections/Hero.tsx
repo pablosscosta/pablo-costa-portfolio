@@ -13,9 +13,9 @@ function Hero() {
         </h1>
 
         <p className="hero-description">
-          Trabalho com Ruby on Rails e Python no backend, e React e
-          TypeScript no frontend. Estou aberto a oportunidades com outras
-          linguagens e stacks.
+          Trabalho com Ruby on Rails e Python no backend, e React e TypeScript
+          no frontend. Estou aberto a oportunidades com outras linguagens e
+          stacks.
         </p>
 
         <div className="hero-actions">

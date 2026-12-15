@@ -7,9 +7,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-container">
-        <span className="footer-copyright">
-          © {currentYear} Pablo Costa
-        </span>
+        <span className="footer-copyright">© {currentYear} Pablo Costa</span>
 
         <a className="footer-back-to-top" href="#home">
           Voltar ao topo

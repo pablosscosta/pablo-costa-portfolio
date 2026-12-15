@@ -2,15 +2,11 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 import { FakeIntersectionObserver } from './intersectionObserver'
+import { createMatchMedia } from './matchMedia'
 
 // jsdom has no matchMedia: by default the tests run as a visitor without a
 // reduced-motion preference. A test can spy on it to change that.
-window.matchMedia = (query) => ({
-  matches: false,
-  media: query,
-  addEventListener: () => undefined,
-  removeEventListener: () => undefined,
-})
+window.matchMedia = createMatchMedia()
 
 // jsdom does not implement the <dialog> behavior yet: just enough of it to open
 // and close. Focus trapping and Esc are left to real browsers.

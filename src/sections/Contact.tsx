@@ -1,6 +1,6 @@
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import profile from '../data/profile'
-import ContactForm from './ContactForm.jsx'
+import ContactForm from './ContactForm'
 import './Contact.css'
 
 function Contact() {

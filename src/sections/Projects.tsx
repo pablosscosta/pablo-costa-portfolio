@@ -2,9 +2,18 @@ import { ExternalLink } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import ProjectVideo from '../components/ProjectVideo'
 import projects, { getMainProject } from '../data/projects'
+import type { Project } from '../data/projects'
 import './Projects.css'
 
-function ProjectMedia({ project, className }) {
+interface ProjectProps {
+  project: Project
+}
+
+interface ProjectMediaProps extends ProjectProps {
+  className: string
+}
+
+function ProjectMedia({ project, className }: ProjectMediaProps) {
   if (project.video) {
     return (
       <ProjectVideo
@@ -26,7 +35,7 @@ function ProjectMedia({ project, className }) {
   )
 }
 
-function ProjectHighlights({ highlights }) {
+function ProjectHighlights({ highlights }: Pick<Project, 'highlights'>) {
   if (!highlights?.length) {
     return null
   }
@@ -40,7 +49,7 @@ function ProjectHighlights({ highlights }) {
   )
 }
 
-function ProjectTechnologies({ technologies }) {
+function ProjectTechnologies({ technologies }: Pick<Project, 'technologies'>) {
   return (
     <div className="project-technologies">
       {technologies.map((technology) => (
@@ -50,7 +59,7 @@ function ProjectTechnologies({ technologies }) {
   )
 }
 
-function ProjectLinks({ github, demo }) {
+function ProjectLinks({ github, demo }: Pick<Project, 'github' | 'demo'>) {
   return (
     <div className="project-links">
       {github ? (
@@ -74,7 +83,7 @@ function ProjectLinks({ github, demo }) {
   )
 }
 
-function MainProject({ project }) {
+function MainProject({ project }: ProjectProps) {
   return (
     <article className="project-featured">
       <ProjectMedia project={project} className="project-image" />
@@ -94,7 +103,7 @@ function MainProject({ project }) {
   )
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project }: ProjectProps) {
   return (
     <article className="project-card">
       <ProjectMedia project={project} className="project-card-image" />
@@ -112,11 +121,13 @@ function ProjectCard({ project }) {
   )
 }
 
-function Projects({ projectList = projects }) {
+interface ProjectsProps {
+  projectList?: Project[]
+}
+
+function Projects({ projectList = projects }: ProjectsProps) {
   const mainProject = getMainProject(projectList)
-  const otherProjects = projectList.filter(
-    (project) => project !== mainProject,
-  )
+  const otherProjects = projectList.filter((project) => project !== mainProject)
 
   return (
     <section className="projects section-container" id="projects">

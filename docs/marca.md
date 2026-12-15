@@ -6,7 +6,7 @@ do dia a dia. Os tokens ficam em `src/styles/global.css`.
 
 ## Posicionamento
 
-O posicionamento é o próprio texto do início do site (`src/sections/Hero.jsx`), sem frase de marketing à
+O posicionamento é o próprio texto do início do site (`src/sections/Hero.tsx`), sem frase de marketing à
 parte:
 
 > Olá, eu sou Pablo Costa, desenvolvedor full stack. Trabalho com Ruby on Rails e Python no backend, e React
