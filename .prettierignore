@@ -1,0 +1,5 @@
+dist
+coverage
+package-lock.json
+# Docs are hand-wrapped prose; Prettier would rewrap their lists.
+*.md
