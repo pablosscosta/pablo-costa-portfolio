@@ -3,7 +3,9 @@
 Site pessoal de Pablo Costa, desenvolvedor full stack: trajetória, tecnologias e projetos, para recrutadores
 e quem quiser conhecer meu trabalho.
 
+[![CI](https://github.com/pablosscosta/pablo-costa-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablosscosta/pablo-costa-portfolio/actions/workflows/ci.yml)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6ba33790-fb29-48e6-afd6-00bad06080cc/deploy-status)](https://app.netlify.com/projects/portfolio-pablosscosta/deploys)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
@@ -32,6 +34,7 @@ No ar em **[portfolio-pablosscosta.netlify.app](https://portfolio-pablosscosta.n
 | lucide-react / react-icons | Ícones como componentes, sem carregar fontes de ícones |
 | ESLint | Padrão de código e regras dos hooks do React |
 | Vitest + Testing Library | Testes do que o visitante vê e faz, como abrir e fechar o player |
+| GitHub Actions | Lint, testes com cobertura e build em todo PR, de graça para repositório público |
 | Netlify | Hospedagem estática gratuita com deploy automático a cada push na `main` |
 
 ## Arquitetura
@@ -56,14 +59,15 @@ npm ci
 npm run dev        # http://localhost:5173
 npm run lint
 npm test           # testes em modo watch
+npm run test:coverage  # testes uma vez, com cobertura
 npm run build      # gera dist/
 npm run preview    # serve o build de produção
 ```
 
 ## Testes
 ```bash
-npm test            # modo watch
-npm test -- --run   # uma vez
+npm test                # modo watch
+npm run test:coverage   # uma vez, com cobertura (piso de 70%)
 ```
 
 - **Projetos (`src/sections/Projects.test.jsx`)**: guiados pelos dados, então um projeto novo já entra
@@ -74,11 +78,16 @@ npm test -- --run   # uma vez
 - **Player (`src/components/ProjectVideo.test.jsx`)**: a prévia só toca enquanto aparece na tela; o player
   abre ao clicar nela, fecha pelo botão e pelo fundo e pausa ao fechar. Também confere o aviso no console
   quando o vídeo não pode começar sozinho e o respeito a `prefers-reduced-motion`.
+- **Formulário de contato (`src/sections/ContactForm.test.jsx`)**: envia ao Formspree e limpa os campos,
+  bloqueia o botão durante o envio e mostra o erro sem apagar o que foi digitado, tanto quando o Formspree
+  recusa quanto quando a rede falha. O `fetch` é simulado; nada sai do teste.
 
 O jsdom não implementa `<dialog>`, reprodução de mídia nem `IntersectionObserver`: `src/test/setup.js` tem
 só o mínimo para abrir e fechar o player, e `src/test/intersectionObserver.js` deixa o teste dizer quando a
-prévia entra ou sai da tela. Foco preso e Esc ficam a cargo do navegador real. Os testes ainda não rodam no
-deploy nem em CI (veja os próximos passos).
+prévia entra ou sai da tela. Foco preso e Esc ficam a cargo do navegador real.
+
+O CI (`.github/workflows/ci.yml`) roda lint, testes com cobertura e build em todo PR e push na `main`. O
+build falha se a cobertura de linhas, funções, branches ou statements cair abaixo de 70%.
 
 ## Decisões e aprendizados
 - **Identidade visual contida ([ADR 0001](docs/adr/0001-identidade-visual-contida.md)):** o roxo aparece
@@ -105,14 +114,17 @@ deploy nem em CI (veja os próximos passos).
   prévia pela URL. Ao regerar a imagem, aumente o número.
 - **Grade em vez de carrossel:** com poucos projetos, a grade mostra tudo de uma vez, é só CSS e funciona
   bem no celular.
-- **Configuração de deploy como código:** `netlify.toml` fixa o comando de build, a pasta publicada e a
-  versão do Node.
+- **Netlify só publica, o GitHub Actions confere ([ADR 0002](docs/adr/0002-hospedagem-netlify.md)):**
+  `netlify.toml` fixa o build, a pasta publicada e a versão do Node, e a regra `ignore` pula o deploy quando
+  só docs ou CI mudam, para não gastar créditos do plano gratuito. Lint e testes rodam no CI, de graça.
 
 ## Próximos passos
 - Migrar para TypeScript em modo strict.
-- CI no GitHub Actions (lint, build e testes em todo PR).
 - Página "Ver todos os projetos" quando houver mais projetos.
-- Adicionar uma licença.
+
+## Licença
+Código sob a licença [MIT](LICENSE). O currículo, os textos sobre mim e os vídeos dos projetos são
+conteúdo pessoal e não entram na licença.
 
 ## Autor
 

@@ -29,7 +29,20 @@ Critérios de aceite:
 - [x] Com `prefers-reduced-motion`, a rolagem pelos links é instantânea.
 - [x] Lint, testes e build passando.
 
+### Onboarding no padrão do portfólio (`chore/onboarding`)
+O projeto passa a seguir o padrão dos outros: documentação para quem chega, conferência automática e
+licença.
+
+Critérios de aceite:
+- [x] `CLAUDE.md` com objetivo, stack, comandos e arquitetura, em até ~60 linhas.
+- [x] CI no GitHub Actions com lint, testes com cobertura e build em todo PR e push na `main`.
+- [x] Cobertura medida com piso de 70% (linhas, funções, branches e statements), e o formulário de contato
+      testado.
+- [x] Licença MIT e badges de CI e licença no README.
+- [x] ADR 0002 registra a hospedagem no Netlify.
+- [x] Lint, testes e build passando.
+
 ## Próximos
-- Onboarding no padrão do portfólio: `CLAUDE.md`, CI no GitHub Actions e licença.
+- `docs/marca.md` com posicionamento e tom de voz, partindo da ADR 0001.
 - Migrar para TypeScript em modo strict.
 - Página "Ver todos os projetos" quando houver mais projetos.
