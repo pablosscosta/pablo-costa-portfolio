@@ -14,7 +14,7 @@
 - Hospedar no Netlify, com deploy automático a cada push na `main`.
 - A configuração de build fica versionada em `netlify.toml`: comando, pasta publicada (`dist`) e Node 24.
 - A regra `ignore` só deixa o build rodar quando muda algo que afeta o site (`src`, `public`, `index.html`,
-  `package*.json`, `vite.config.js`, `netlify.toml`). Mudanças só em docs ou no CI não geram deploy.
+  `package*.json`, `vite.config.ts`, `tsconfig*.json`, `netlify.toml`). Mudanças só em docs ou no CI não geram deploy.
 - Lint, testes e build de conferência rodam no GitHub Actions, que é gratuito para repositório público, e
   não no Netlify.
 

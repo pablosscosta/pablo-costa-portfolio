@@ -50,6 +50,22 @@ Critérios de aceite:
       contraste conferido (texto acima de 4,5:1).
 - [x] O guia não contradiz a ADR 0001.
 
+### TypeScript strict e Prettier (`refactor/typescript-strict`)
+O código passa a ser TypeScript em modo strict, coerente com o que o site diz, e a formatação fica com o
+Prettier ([ADR 0003](adr/0003-typescript-strict.md)).
+
+Critérios de aceite:
+- [x] Todo `.js`/`.jsx` de `src/` e o `vite.config` em `.ts`/`.tsx`, com `strict: true` e sem `any`
+      explícito.
+- [x] Tipos `Project` e `Profile` para os arquivos de dados, e props tipadas nos componentes.
+- [x] Script `typecheck` (`tsc --noEmit`) e ESLint com `typescript-eslint`, os dois no CI.
+- [x] Prettier alinhado ao estilo do código (sem `;`, aspas simples) com `eslint-config-prettier`,
+      `format:check` no CI e a formatação em massa num commit `style:` separado.
+- [x] A regra `ignore` do `netlify.toml` cobre `vite.config.ts` e os três `tsconfig`.
+- [x] O site no localhost fica visualmente igual ao de antes.
+- [x] Lint, typecheck, format:check, testes com cobertura acima de 70% e build passando.
+
 ## Próximos
-- Migrar para TypeScript em modo strict.
+- Acessibilidade: borda dos campos do formulário de contato com contraste de ~1,4:1 (`--color-border` sobre
+  `--color-surface`); campos pedem 3:1.
 - Página "Ver todos os projetos" quando houver mais projetos.
