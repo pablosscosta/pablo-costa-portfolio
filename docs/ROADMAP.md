@@ -42,7 +42,14 @@ Critérios de aceite:
 - [x] ADR 0002 registra a hospedagem no Netlify.
 - [x] Lint, testes e build passando.
 
+### Guia de marca (`docs/marca`)
+O posicionamento, o tom de voz e a identidade visual da ADR 0001 ficam num guia só.
+
+Critérios de aceite:
+- [x] `docs/marca.md` com o posicionamento (o texto do início do site), o tom de voz com exemplos e as cores com papel e
+      contraste conferido (texto acima de 4,5:1).
+- [x] O guia não contradiz a ADR 0001.
+
 ## Próximos
-- `docs/marca.md` com posicionamento e tom de voz, partindo da ADR 0001.
 - Migrar para TypeScript em modo strict.
 - Página "Ver todos os projetos" quando houver mais projetos.

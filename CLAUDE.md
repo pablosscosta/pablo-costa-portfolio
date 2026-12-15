@@ -42,4 +42,5 @@ contato, para recrutadores. No ar em https://portfolio-pablosscosta.netlify.app/
 
 - `docs/ROADMAP.md`: próximos passos com critérios de aceite.
 - `docs/adr/`: decisões de arquitetura.
+- `docs/marca.md`: posicionamento, tom de voz e identidade visual.
 - CI: `.github/workflows/ci.yml` (lint, testes com cobertura e build em todo PR).
