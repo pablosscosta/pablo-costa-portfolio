@@ -8,7 +8,7 @@ const ACTIVE_SECTION_OFFSET = 120
 // The active section is the last one whose top has passed below the header.
 // At the end of the page the last section wins, since a short final section
 // may never reach the top of the viewport.
-function findActiveSectionId(sections) {
+function findActiveSectionId(sections: HTMLElement[]): string {
   const { scrollY, innerHeight } = window
   const isAtPageEnd =
     scrollY + innerHeight >= document.documentElement.scrollHeight - 2
@@ -31,7 +31,7 @@ function Header() {
 
   useEffect(() => {
     const sections = [
-      ...document.querySelectorAll('#projects, #about, #contact'),
+      ...document.querySelectorAll<HTMLElement>('#projects, #about, #contact'),
     ]
 
     function updateActiveSection() {

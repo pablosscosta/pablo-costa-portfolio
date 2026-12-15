@@ -1,7 +1,37 @@
+// A demo recorded with fictional data: a muted preview on the card and the
+// same video, larger, in the player.
+export interface DemoVideo {
+  src: string
+  poster: string
+  caption: string
+}
+
+// Shown instead of a video, for projects that do not have one yet.
+export interface ProjectImage {
+  src: string
+  alt: string
+}
+
+export interface Project {
+  id: string
+  title: string
+  description: string
+  // Listed only on the main project's card.
+  highlights?: string[]
+  technologies: string[]
+  featured: boolean
+  video?: DemoVideo
+  image?: ProjectImage
+  // Without a link, the card says "em breve" instead.
+  github?: string
+  demo?: string
+  demoNote?: string
+}
+
 // The first project with `featured: true` is the main one and gets the large
 // card, with its highlights. The others go to the grid. Each card shows at most
 // 4 technologies, so the list stays readable at a glance.
-const projects = [
+const projects: Project[] = [
   {
     id: 'jukebox-hub',
     title: 'Jukebox Hub',
@@ -71,7 +101,9 @@ const projects = [
   },
 ]
 
-export function getMainProject(projectList = projects) {
+export function getMainProject(
+  projectList: Project[] = projects,
+): Project | undefined {
   return projectList.find((project) => project.featured)
 }
 

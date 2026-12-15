@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import type { SubmitEvent } from 'react'
 import profile from '../data/profile'
 
-const STATUS_MESSAGES = {
+type FormStatus = 'idle' | 'sending' | 'success' | 'error'
+
+const STATUS_MESSAGES: Partial<Record<FormStatus, string>> = {
   success: 'Mensagem enviada! Respondo assim que possível.',
   error:
     'Não foi possível enviar agora. Tente de novo ou fale comigo pelo LinkedIn.',
@@ -9,7 +12,7 @@ const STATUS_MESSAGES = {
 
 // Formspree accepts the FormData as-is and forwards each submission by email.
 // "Accept: application/json" makes it answer with JSON instead of redirecting.
-async function submitToFormspree(formData) {
+async function submitToFormspree(formData: FormData): Promise<void> {
   const response = await fetch(profile.contactFormEndpoint, {
     method: 'POST',
     headers: { Accept: 'application/json' },
@@ -22,9 +25,9 @@ async function submitToFormspree(formData) {
 }
 
 function ContactForm() {
-  const [status, setStatus] = useState('idle')
+  const [status, setStatus] = useState<FormStatus>('idle')
 
-  async function handleSubmit(event) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
 
@@ -45,7 +48,8 @@ function ContactForm() {
       className="contact-form"
       action={profile.contactFormEndpoint}
       method="POST"
-      onSubmit={handleSubmit}
+      // handleSubmit catches its own errors, so the promise never rejects.
+      onSubmit={(event) => void handleSubmit(event)}
     >
       <p className="contact-form-honeypot" aria-hidden="true">
         <label>

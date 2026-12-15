@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { enterScreen, leaveScreen } from '../test/intersectionObserver'
+import { createMatchMedia } from '../test/matchMedia'
 import ProjectVideo from './ProjectVideo'
 
 const video = {
@@ -23,22 +24,27 @@ function getPreview() {
   })
 }
 
+function getVideoIn(container: HTMLElement): HTMLVideoElement {
+  const videoElement = container.querySelector('video')
+  if (!videoElement) {
+    throw new Error('Expected a <video> inside the element.')
+  }
+  return videoElement
+}
+
 function getPreviewVideo() {
-  return getPreview().querySelector('video')
+  return getVideoIn(getPreview())
 }
 
 function preferReducedMotion() {
-  vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
-    matches: query === '(prefers-reduced-motion: reduce)',
-    media: query,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }))
+  vi.spyOn(window, 'matchMedia').mockImplementation(
+    createMatchMedia('(prefers-reduced-motion: reduce)'),
+  )
 }
 
 // Lets a rejected play() reach the component's .catch() before the assertions.
 function settlePromises() {
-  return new Promise((resolve) => setTimeout(resolve, 0))
+  return new Promise<void>((resolve) => setTimeout(resolve, 0))
 }
 
 describe('ProjectVideo', () => {
@@ -119,7 +125,7 @@ describe('ProjectVideo', () => {
     const dialog = screen.getByRole('dialog', {
       name: 'Demonstração do Projeto X',
     })
-    expect(dialog.querySelector('video')).toHaveAttribute('controls')
+    expect(getVideoIn(dialog)).toHaveAttribute('controls')
     expect(within(dialog).getByText(video.caption)).toBeVisible()
     expect(play).toHaveBeenCalledOnce()
   })
@@ -149,7 +155,7 @@ describe('ProjectVideo', () => {
     await user.click(getPreview())
     const dialog = screen.getByRole('dialog')
 
-    await user.click(dialog.querySelector('video'))
+    await user.click(getVideoIn(dialog))
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })

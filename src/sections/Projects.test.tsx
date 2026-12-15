@@ -3,9 +3,17 @@ import { describe, expect, it } from 'vitest'
 import projects from '../data/projects'
 import Projects from './Projects'
 
-function getProjectCard(title) {
-  return screen.getByRole('heading', { name: title }).closest('article')
+function getProjectCard(title: string): HTMLElement {
+  const card = screen.getByRole('heading', { name: title }).closest('article')
+  if (!card) {
+    throw new Error(`Expected the ${title} heading inside an <article>.`)
+  }
+  return card
 }
+
+const videoCaptions = projects.flatMap(({ title, video }) =>
+  video ? [{ title, caption: video.caption }] : [],
+)
 
 describe('Projects', () => {
   it.each(projects)('shows $title with links to GitHub and the demo', (project) => {
@@ -69,14 +77,14 @@ describe('Projects', () => {
     expect(project.technologies.length).toBeLessThanOrEqual(4)
   })
 
-  it.each(projects.filter((project) => project.video))(
+  it.each(videoCaptions)(
     'explains that the $title video is a demonstration',
-    (project) => {
+    ({ title, caption }) => {
       render(<Projects />)
 
-      const card = within(getProjectCard(project.title))
+      const card = within(getProjectCard(title))
       expect(
-        card.getByText(project.video.caption, { selector: 'figcaption' }),
+        card.getByText(caption, { selector: 'figcaption' }),
       ).toBeVisible()
     },
   )
