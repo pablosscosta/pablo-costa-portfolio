@@ -1,4 +1,3 @@
-
 :root {
   /* Colors */
   --color-background: #101114;
@@ -11,7 +10,7 @@
   --color-accent: #9b8afb;
 
   /* Typography */
-  --font-primary: "Manrope", sans-serif;
+  --font-primary: 'Manrope', sans-serif;
 
   /* Layout */
   --container-width: 1120px;
@@ -76,4 +75,3 @@ button {
   padding-right: var(--page-padding);
   padding-left: var(--page-padding);
 }
-

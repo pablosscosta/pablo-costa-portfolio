@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import './Header.css'
@@ -18,8 +17,7 @@ function findActiveSectionId(sections: HTMLElement[]): string {
   }
 
   const passedSections = sections.filter(
-    (section) =>
-      section.getBoundingClientRect().top <= ACTIVE_SECTION_OFFSET
+    (section) => section.getBoundingClientRect().top <= ACTIVE_SECTION_OFFSET,
   )
 
   return passedSections.at(-1)?.id ?? ''

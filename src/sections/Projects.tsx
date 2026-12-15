@@ -49,9 +49,7 @@ function ProjectHighlights({ highlights }: Pick<Project, 'highlights'>) {
   )
 }
 
-function ProjectTechnologies({
-  technologies,
-}: Pick<Project, 'technologies'>) {
+function ProjectTechnologies({ technologies }: Pick<Project, 'technologies'>) {
   return (
     <div className="project-technologies">
       {technologies.map((technology) => (
@@ -129,9 +127,7 @@ interface ProjectsProps {
 
 function Projects({ projectList = projects }: ProjectsProps) {
   const mainProject = getMainProject(projectList)
-  const otherProjects = projectList.filter(
-    (project) => project !== mainProject,
-  )
+  const otherProjects = projectList.filter((project) => project !== mainProject)
 
   return (
     <section className="projects section-container" id="projects">

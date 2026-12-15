@@ -39,7 +39,10 @@ describe('ContactForm', () => {
       }),
     )
     const body = fetchSpy.mock.calls[0]?.[1]?.body
-    assert(body instanceof FormData, 'Expected the form to be sent as FormData.')
+    assert(
+      body instanceof FormData,
+      'Expected the form to be sent as FormData.',
+    )
     expect(body.get('email')).toBe('ana@example.com')
     expect(screen.getByLabelText('Nome')).toHaveValue('')
   })

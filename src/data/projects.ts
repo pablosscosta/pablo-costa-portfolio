@@ -65,7 +65,12 @@ const projects: Project[] = [
       'Regras de negócio no modelo e no banco (constraints e clean()), com testes de regressão para as falhas de permissão encontradas na refatoração.',
       'Demo de custo zero no Render: a API recria o banco a partir do pacote a cada início, então se reseta sozinha.',
     ],
-    technologies: ['Django 6', 'Django REST Framework', 'React 19', 'TypeScript'],
+    technologies: [
+      'Django 6',
+      'Django REST Framework',
+      'React 19',
+      'TypeScript',
+    ],
     featured: false,
     video: {
       src: '/projects/guia-promocoes-demo.mp4',

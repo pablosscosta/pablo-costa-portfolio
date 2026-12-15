@@ -16,20 +16,23 @@ const videoCaptions = projects.flatMap(({ title, video }) =>
 )
 
 describe('Projects', () => {
-  it.each(projects)('shows $title with links to GitHub and the demo', (project) => {
-    render(<Projects />)
+  it.each(projects)(
+    'shows $title with links to GitHub and the demo',
+    (project) => {
+      render(<Projects />)
 
-    const card = within(getProjectCard(project.title))
-    expect(card.getByText(project.description)).toBeInTheDocument()
-    expect(card.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
-      'href',
-      project.github,
-    )
-    expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute(
-      'href',
-      project.demo,
-    )
-  })
+      const card = within(getProjectCard(project.title))
+      expect(card.getByText(project.description)).toBeInTheDocument()
+      expect(card.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+        'href',
+        project.github,
+      )
+      expect(card.getByRole('link', { name: /Ver demo/ })).toHaveAttribute(
+        'href',
+        project.demo,
+      )
+    },
+  )
 
   it('shows Jukebox Hub first, as the only main project', () => {
     render(<Projects />)
@@ -83,9 +86,7 @@ describe('Projects', () => {
       render(<Projects />)
 
       const card = within(getProjectCard(title))
-      expect(
-        card.getByText(caption, { selector: 'figcaption' }),
-      ).toBeVisible()
+      expect(card.getByText(caption, { selector: 'figcaption' })).toBeVisible()
     },
   )
 })
